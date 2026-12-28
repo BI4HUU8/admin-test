@@ -214,13 +214,14 @@
 	};
 	navigator.sendBeacon = () => false;
 
-	/* ---------- Адмінка: сайт уже підключено ---------- */
+	/* ---------- Адмінка: сайт уже підключено, і він один ----------
+	 * Перемикача сайтів у демо немає (ONE_SITE у tools/build.mjs), тож створені тут раніше сайти й чужий ?site=… не відкриваємо: повернутися було б нічим. */
 	const admin = document.currentScript.dataset.page === "admin", key = "admin:sites";
 	const seedKeys = () => {
 		if (!api.getItem(TOKEN)) api.setItem(TOKEN, "demo");
-		let list = null;
-		try { list = JSON.parse(api.getItem(key))?.list; } catch { /* немає */ }
-		if (!list?.length) api.setItem(key, JSON.stringify({ last: DATA, list: [{ name: "Тестовий магазин", url: ROOT + "mahazyn", crm: CRM_ROOT.replace(/\/$/, ""), github: { repo: DATA, siteRepo: SITE, branch: "main", siteBranch: "main", dir: "", mirror: false } }] }));
+		let own = null;
+		try { own = JSON.parse(api.getItem(key)).list.find((s) => s.github.repo === DATA); } catch { /* немає */ }
+		api.setItem(key, JSON.stringify({ last: DATA, list: [own || { name: "Тестовий магазин", url: ROOT + "mahazyn", crm: CRM_ROOT.replace(/\/$/, ""), github: { repo: DATA, siteRepo: SITE, branch: "main", siteBranch: "main", dir: "", mirror: false } }] }));
 	};
 	/** Демо оновили, а в браузері лежить стан від попереднього: з новими файлами він не збігається. */
 	window.demoReady = (async () => {
@@ -228,12 +229,15 @@
 		if (was && was !== s.version) { await wipe(); if (admin) seedKeys(); }
 		api.setItem("version", s.version);
 	})().catch((e) => console.warn("Демо: початкові дані не прочитано", e));
-	if (admin) seedKeys();
+	if (admin) {
+		seedKeys();
+		if (![null, DATA].includes(new URLSearchParams(location.search).get("site"))) history.replaceState(null, "", HERE + location.hash);
+	}
 
 	/* ---------- Смуга зверху ---------- */
 	const page = document.currentScript.dataset.page || "shop";
 	const bar = () => {
-		if (window.parent !== window) return; // «Оновити всі сайти» відкриває адмінку в прихованій рамці
+		if (window.parent !== window) return; // у рамці смуга зайва
 		document.documentElement.classList.add("demo-" + page);
 		const el = document.createElement("div");
 		el.className = "demo-bar";

@@ -9,6 +9,7 @@
 .demo-admin .app { height: calc(100vh - var(--demo-h)); }
 .demo-admin .overlay { top: var(--demo-h); }
 .demo-admin .modal { max-height: calc(100vh - var(--demo-h) - 48px); }
+.demo-admin .site-switch:hover { background: none; } /* у демо це напис, а не кнопка */
 @media (max-width: 760px) {
 	.demo-bar span { display: none; }
 	.demo-bar { font-size: 13px; }

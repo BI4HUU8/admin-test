@@ -31,7 +31,7 @@ export default function initSizes(ctx) {
 		modal(`<div class="modal">
 			<div class="modal-head"><h3>Розміри фото</h3><button class="btn btn-ghost btn-sm btn-icon" data-act="close" aria-label="Закрити">${ic("x")}</button></div>
 			<div class="modal-body">
-				<p class="hint" style="margin:0 0 14px">Довша сторона фото в пікселях. Пропорції зберігаються, менші фото не збільшуються. У кожного сайту свої розміри.</p>
+				<p class="hint" style="margin:0 0 14px">Довша сторона фото в пікселях. Пропорції зберігаються, менші фото не збільшуються.</p>
 				${FIELDS.map(([k, name, about]) => `<div class="field"><label for="size-${k}">${name}, px</label><input class="input input-sm" style="width:120px" type="number" id="size-${k}" min="${IMG_LIMITS[k][0]}" max="${IMG_LIMITS[k][1]}" value="${now[k]}" aria-describedby="size-${k}-about"><div class="hint" id="size-${k}-about">${about} Типово ${IMG_DEF[k]}.</div></div>`).join("")}
 				<div class="hint err" id="size-bad" role="alert" hidden></div>
 			</div>

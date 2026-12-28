@@ -1,6 +1,6 @@
 /*
  * Збирає демо-версію з робочої адмінки ../crm/admin:   node tools/build.mjs
- *   1) копіює код адмінки (index.html — з підключеним demo.js), 2) пише тестові дані й фото (tools/data.mjs),
+ *   1) копіює код адмінки (index.html — з підключеним demo.js і без перемикача сайтів, див. ONE_SITE), 2) пише тестові дані й фото (tools/data.mjs),
  *   3) збирає тестовий магазин у mahazyn/ (потрібен Google Chrome: генератор працює з DOM), 4) складає demo-files.json.
  * Робочої адмінки й справжніх даних не чіпає: звідти лише читає.
  */
@@ -20,7 +20,20 @@ for (const f of readdirSync(SRC)) if (f.endsWith(".js") || ["components.json", "
 cpSync(join(SRC, "icons"), join(OUT, "icons"), { recursive: true });
 const ROBOTS = '<meta name="robots" content="noindex, nofollow">', page = readFileSync(join(SRC, "index.html"), "utf8");
 if (page.split(ROBOTS).length !== 2) throw new Error("index.html адмінки змінився: немає місця для demo.js");
-write("index.html", page.replace(ROBOTS, `${ROBOTS}
+/* У демо сайт один: перемикача, екрана «Сайти» й згадок про інші сайти відвідувач не бачить. Робоча адмінка їх має.
+ * [файл, що знайти, на що замінити]. Знайшлося не рівно раз — адмінка змінилась: виправ зразок тут, а не прибирай перевірку. */
+const ONE_SITE = [
+	["index.html", /<button class="site-switch" data-act="sites-menu" title="[^"]*">(.*?)\$\{ic\("chevD", "i-sm chev"\)\}<\/button>/g, '<div class="site-switch">$1</div>'],
+	["index.html", /\n\t+else if \(p\[0\] === "sites"\) \{.*\}(?=\n)/g, ""], // #/sites, #/sites/new, #/sites/add → «Сторінку не знайдено»
+	["index.html", /\n\t+\$\{on \? `<p [^\n]*<a href="#\/sites">Сайти<\/a>\.<\/p>` : ""\}(?=\n)/g, ""], // Налаштування → Сховище і GitHub
+	["sizes.js", / У кожного сайту свої розміри\./g, ""],
+];
+const oneSite = (file, text) => ONE_SITE.filter(([f]) => f === file).reduce((t, [, find, to]) => {
+	if ([...t.matchAll(find)].length !== 1) throw new Error(`${file} адмінки змінився: не прибрати згадку про інші сайти (${find})`);
+	return t.replace(find, to);
+}, text);
+write("sizes.js", oneSite("sizes.js", readFileSync(join(SRC, "sizes.js"), "utf8")));
+write("index.html", oneSite("index.html", page).replace(ROBOTS, `${ROBOTS}
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:; form-action 'none'">
 <link rel="stylesheet" href="demo.css">
 <script src="demo.js" data-page="admin"></script>`));

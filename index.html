@@ -2577,7 +2577,7 @@ function shell() {
 	<div class="app ${S.collapsed ? "collapsed" : ""}">
 		<aside class="sidebar" aria-label="Навігація адмін-панелі">
 			<div class="brand"><a href="#/" style="color:#3b82f6">Admin</a><a href="${esc(crmHref())}" style="color:#ca8a04">CRM</a><button class="btn btn-ghost btn-icon nav-hide" data-act="nav-open" title="Сховати бічну панель" aria-label="Сховати бічну панель">${ic("panelL")}</button></div>
-			<button class="site-switch" data-act="sites-menu" title="Сайти: перемкнути або створити новий">${ic("globe")}<span class="grow"><b id="site-name">${esc(D.site.title || "Без назви")}</b><small>${esc(Sites.key ? GH.repo : "GitHub не підключено")}</small></span>${ic("chevD", "i-sm chev")}</button>
+			<div class="site-switch">${ic("globe")}<span class="grow"><b id="site-name">${esc(D.site.title || "Без назви")}</b><small>${esc(Sites.key ? GH.repo : "GitHub не підключено")}</small></span></div>
 			<nav class="nav">
 				${navItem("/", "dashboard", "Панель керування", "/$")}
 				<div class="nav-group">Вміст</div>
@@ -5186,7 +5186,6 @@ function render() {
 	else if (p[0] === "content" && p[2]) { html = viewEditor(p[1], p[2]); title = `Редагування: ${COL[p[1]]?.singular || ""}`; }
 	else if (p[0] === "content") { if (S.pageSlug !== p[1]) { S.pageSlug = p[1]; S.page = 1; S.listQ = S.listStatus = S.listCat = S.listSort = ""; } html = viewList(p[1]); title = COL[p[1]]?.label || title; after = applyList; }
 	else if (p[0] === "media") { html = viewMedia(); title = "Медіа"; after = () => filterMedia(); }
-	else if (p[0] === "sites") { html = p[1] === "new" ? viewSiteNew() : p[1] === "add" ? viewSiteAdd() : viewSites(); title = { new: "Новий сайт", add: "Підключити сайт" }[p[1]] || "Сайти"; }
 	else if (p[0] === "menus" && p[1]) { html = viewMenu(p[1]); title = "Редагувати меню"; }
 	else if (p[0] === "menus") { html = viewMenus(); title = "Меню & Футер"; }
 	else if (p[0] === "theme") {
@@ -6850,7 +6849,6 @@ function viewStorage() {
 		<div class="panel"><h3>Сховище даних</h3>
 			<p class="hint" style="margin:0 0 14px">Зараз: <b>${esc(Store.canWrite ? Store.where() : "GitHub не підключено — зміни лишаються чернеткою в цьому браузері")}</b>${Store.ioError ? ` · <span style="color:var(--danger)">${esc(Store.ioError)}</span>` : ""}</p>
 			${Store.io.kind === "github" ? "" : `<div class="btn-row"><button class="btn btn-sm btn-primary" data-act="gh-connect">Підключити GitHub</button></div>`}
-			${on ? `<p class="hint" style="margin:0 0 14px">Щоб працювати з іншим репозиторієм, перемкніть сайт або додайте його: <a href="#/sites">Сайти</a>.</p>` : ""}
 			${Sites.copiedFrom ? `<div class="notice"><div><b>Дані скопійовано з іншого сайту (${esc(Sites.copiedFrom)})</b>Його налаштування публікації не взято, щоб не перезаписати той сайт. Перевірте розділ «Публікація сайту» нижче й збережіть.</div></div>` : ""}
 			<div class="hint">Дані читаються з репозиторію GitHub, а «Зберегти», завантаження медіа й публікація стають комітами. Працює в будь-якому браузері. ${Store.io.kind === "github" ? "" : "Спершу вкажіть токен і репозиторій нижче, потім натисніть «Підключити GitHub». Незбережені зміни лишаться чернеткою. Якщо в репозиторії ще немає base.json і components.json, адмінка запропонує записати туди поточні дані разом із картинками media/."}</div>
 		</div>
