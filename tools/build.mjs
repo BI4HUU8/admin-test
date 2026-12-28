@@ -16,7 +16,7 @@ const json = (p) => JSON.parse(readFileSync(p, "utf8")), dump = (o) => JSON.stri
 const write = (p, body) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); writeFileSync(join(OUT, p), body); };
 
 /* ---------- 1. код ---------- */
-for (const f of readdirSync(SRC)) if (f.endsWith(".js") || ["components.json", "starter.json", "kinds.json", "ig-words.json"].includes(f)) copyFileSync(join(SRC, f), join(OUT, f));
+for (const f of readdirSync(SRC)) if (f.endsWith(".js") || ["components.json", "starter.json", "kinds.json", "designs.json", "ig-words.json"].includes(f)) copyFileSync(join(SRC, f), join(OUT, f));
 cpSync(join(SRC, "icons"), join(OUT, "icons"), { recursive: true });
 const ROBOTS = '<meta name="robots" content="noindex, nofollow">', page = readFileSync(join(SRC, "index.html"), "utf8");
 if (page.split(ROBOTS).length !== 2) throw new Error("index.html адмінки змінився: немає місця для demo.js");

@@ -503,6 +503,7 @@ tr.drop-after > td { box-shadow: inset 0 -2px 0 var(--brand); }
 .choice .row-btn { display: block; width: 100%; }
 .choice b { font-weight: 500; display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
 .choice small { color: var(--text-2); font-size: 12px; display: block; margin: 2px 0 10px; }
+.design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; margin-bottom: 14px; }
 .choice .site-view { border-radius: 8px; border: 1px solid var(--border); }
 .font-sample { font-size: 22px; margin: 4px 0 10px; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1085,7 +1086,7 @@ const GH = {
 /** Скільки щонайбільше класти в один запит із деревом: великий GitHub обриває через 10 секунд. */
 const TREE_MAX = { files: 100, bytes: 2e6 };
 /** Файли проєкту, які публікація сайту з mirror ніколи не видаляє. */
-const PROTECTED = ["base.json", "components.json", "index.html", "generator.js", "site-texts.js", "blocks-css.js", "compon.js", "settings.js", "theme.js", "products-io.js", "launch.js", "crop.js", "sizes.js", "fill.js", "ig-parse.js", "ig-words.json", "starter.json", "kinds.json", "README.md", "CNAME", "LICENSE"];
+const PROTECTED = ["base.json", "components.json", "index.html", "generator.js", "site-texts.js", "blocks-css.js", "compon.js", "settings.js", "theme.js", "products-io.js", "launch.js", "crop.js", "sizes.js", "fill.js", "ig-parse.js", "ig-words.json", "starter.json", "kinds.json", "designs.json", "README.md", "CNAME", "LICENSE"];
 
 const GitHubIO = {
 	kind: "github",
@@ -1834,7 +1835,7 @@ const S = {
 	pageSlug: "",
 	mediaView: "grid",
 	themeDevice: "desktop",
-	themeTab: "colors",
+	themeTab: "designs",
 	openBlocks: new Set(), // розгорнуті блоки сторінки (_key)
 	openRows: new Set(), // розгорнуті елементи повторювачів і меню
 	pickFn: null, // куди вставити обране зображення
@@ -3575,11 +3576,9 @@ function repeaterBlock(f, v, b) {
 /** Те, чого може не бути в старому base.json (написи, поля SEO/AEO/GEO): додається під час запуску. */
 function ensureSeoSchema() {
 	D.site.seo ??= {};
-	if (!BT[FORM_BLOCK.type]) { // блок зʼявився 24.12.2026
-		D.blockTypes.push(BT[FORM_BLOCK.type] = structuredClone(FORM_BLOCK));
-		const allowed = COL.pages?.fields.find((x) => x.type === "blocks")?.validation?.allowedTypes;
-		if (allowed && !allowed.includes(FORM_BLOCK.type)) allowed.push(FORM_BLOCK.type);
-	}
+	if (!BT[FORM_BLOCK.type]) D.blockTypes.push(BT[FORM_BLOCK.type] = structuredClone(FORM_BLOCK)); // блок зʼявився 24.12.2026
+	const allowed = COL.pages?.fields.find((x) => x.type === "blocks")?.validation?.allowedTypes; // окремо від blockTypes: у сайтів, створених до 28.12.2026, блок є, а дозволу немає
+	if (allowed && !allowed.includes(FORM_BLOCK.type)) allowed.push(FORM_BLOCK.type);
 	const gallery = BT.marketing_gallery?.fields; // розмір і форма фото зʼявилися 27.12.2026
 	if (gallery) for (const def of GALLERY_FIELDS.toReversed()) if (!gallery.some((x) => x.slug === def.slug)) gallery.splice(gallery.findIndex((x) => x.slug === "columns") + 1, 0, structuredClone(def));
 	const X = (D.site.texts ??= {});
@@ -4983,7 +4982,7 @@ function viewMenus() {
 					<small><span>${ic("list", "i-sm")} ${m.items.length} ${plural(m.items.length, "елемент", "елементи", "елементів")}</span><span class="mono">${ic("code", "i-sm")} ${esc(m.name)}</span></small></div>
 			</a>`).join("")}
 		</div>
-		<p class="hint" style="margin-top:18px">Меню <span class="tag">primary</span> — у шапці сайту, кожне інше — колонка підвалу з назвою меню в заголовку (порожнє меню не показується). Пункт меню <span class="tag">primary</span> з CSS-класом <span class="tag">button</span> стає кнопкою в шапці.</p>
+		<p class="hint" style="margin-top:18px">Меню <span class="tag">primary</span> — у шапці сайту, кожне інше — колонка підвалу з назвою меню в заголовку (порожнє меню не показується). Пункт меню <span class="tag">primary</span> з CSS-класами <span class="tag">btn btn--sm</span> стає кнопкою в шапці.</p>
 	</div>`;
 }
 
@@ -5008,7 +5007,7 @@ function viewMenu(name) {
 				<div class="rep-sub" ${S.openRows.has(k) ? "" : "hidden"} style="padding:14px 18px 6px 50px;background:var(--bg-subtle);border-top:1px solid var(--border)">
 					<div class="two-col"><div class="field"><label>Мітка</label><input class="input input-sm" value="${esc(it.label)}" ${bind(it, "label")}></div>
 					<div class="field"><label>URL</label>${linkIn(`<input class="input input-sm mono-input" value="${esc(it.url)}" ${bind(it, "url", { after: rerenderSoon })}>`)}</div>
-					<div class="field"><label>CSS-класи</label><input class="input input-sm mono-input" value="${esc(it.classes)}" placeholder="button" ${bind(it, "classes")}></div>
+					<div class="field"><label>CSS-класи</label><input class="input input-sm mono-input" value="${esc(it.classes)}" placeholder="btn btn--sm" ${bind(it, "classes")}></div>
 					<div class="field"><label>Атрибут title</label><input class="input input-sm" value="${esc(it.title)}" ${bind(it, "title")}><div class="hint">Підказка, коли навести мишку.</div></div></div>
 					<div class="field"><label>Підменю <span class="faint">(${(it.children || []).length})</span></label>
 						${(it.children || []).map((c, j, arr) => `<div class="btn-row" style="gap:6px;margin-bottom:6px;flex-wrap:nowrap"><input class="input input-sm" style="flex:1;min-width:0" placeholder="Мітка" aria-label="Мітка підпункту" value="${esc(c.label)}" ${bind(c, "label")}><span style="flex:1.4;min-width:0">${linkIn(`<input class="input input-sm mono-input" placeholder="/url" aria-label="URL підпункту" value="${esc(c.url)}" ${bind(c, "url")}>`)}</span>
@@ -5336,7 +5335,7 @@ document.addEventListener("click", (e) => {
 		case "dash-more":
 			dropdown(el, [{ label: "Категорія товару", icon: "grid", href: "#/content/product_categories/new" }, { label: "Меню", icon: "menu", href: "#/menus" }]);
 			break;
-		case "theme-more": case "preset": case "choice": case "device": case "color-reset": case "theme-export": case "theme-import": case "theme-reset": case "theme-blocks": case "theme-zoom": case "theme-tab": case "theme-undo": case "btn-reset": case "palette-own": // є лише на екрані теми, тож theme.js уже завантажено
+		case "theme-more": case "design": case "design-plain": case "preset": case "choice": case "device": case "color-reset": case "theme-export": case "theme-import": case "theme-reset": case "theme-blocks": case "theme-zoom": case "theme-tab": case "theme-undo": case "btn-reset": case "palette-own": // є лише на екрані теми, тож theme.js уже завантажено
 			TH.act(act, el);
 			break;
 		case "row-menu": {
@@ -6264,6 +6263,7 @@ function previewClicks(doc) {
 		}
 	});
 }
+/** theme: true — тема сайту, false — без неї, обʼєкт — інша тема (зразок готового дизайну). */
 function renderFrame(frame, html, styleNames, { scheme = "light", theme = true, bare = false, css = "" } = {}) {
 	const win = frame.contentWindow;
 	const doc = win.document;
@@ -6276,7 +6276,7 @@ function renderFrame(frame, html, styleNames, { scheme = "light", theme = true, 
 	}
 	bs.attach(win).mount(uniq(styleNames));
 	const ts = new win.CSSStyleSheet();
-	ts.replaceSync(theme ? themeCSS() : "");
+	ts.replaceSync(theme ? themeCSS(false, theme === true ? undefined : theme) : "");
 	if (frame._extraSheet) doc.adoptedStyleSheets = doc.adoptedStyleSheets.filter((x) => x !== frame._extraSheet && x !== frame._themeSheet);
 	const xs = new win.CSSStyleSheet();
 	xs.replaceSync(css);
@@ -6290,8 +6290,8 @@ function renderFrame(frame, html, styleNames, { scheme = "light", theme = true, 
 }
 
 /** Вебшрифт теми в рамці. */
-function frameFont(doc, on = true) {
-	const url = (on && D.theme?.enabled !== false && D.theme?.fontStylesheetUrl) || "";
+function frameFont(doc, theme = true) {
+	const t = theme === true ? D.theme : theme, url = (t && t.enabled !== false && t.fontStylesheetUrl) || "";
 	const link = doc.head.querySelector("link[data-font]");
 	if ((link?.getAttribute("href") || "") === url) return;
 	link?.remove();
@@ -6344,9 +6344,11 @@ function loadComponents() {
 /* ---------- екран «Тема сайту»: код у theme.js, підвантажується при першому відкритті ---------- */
 let TH = null, thLoading = null;
 function loadTheme() {
-	return thLoading ??= import("./theme.js").then((m) => (TH = m.default({
+	const samples = () => fetch("designs.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []); // без дизайнів решта екрана працює
+	return thLoading ??= Promise.all([import("./theme.js"), samples()]).then(([m, designs]) => (TH = m.default({
+		designs,
 		D, S, Store, ic, bind, pick, sw, toast, rerender, dropdown, closeDropdown, downloadFile, pickFiles, navFontFamily, openBlocksPreview,
-		C, bs, renderFrame, frameFont, openPreview, themeCSS, themeDecls, siteHeader, siteFooter, homeBody, shopProducts, resetTheme, siteText,
+		C, bs, renderFrame, frameFont, openPreview, themeCSS, themeDecls, siteHeader, siteFooter, homeBody, renderBlocks, shopProducts, resetTheme, siteText,
 	}))).catch((e) => { thLoading = null; throw e; });
 }
 

@@ -72,7 +72,8 @@
        "marketing_video",
        "shop_cart",
        "site_footer",
-       "marketing_map"
+       "marketing_map",
+       "marketing_form"
       ],
       "retiredTypes": [],
       "minItems": 0,
@@ -648,6 +649,7 @@
   "brandLight": "",
   "brandDark": "",
   "radius": "",
+  "cardStyle": "",
   "btnStyle": "",
   "btnSecond": "",
   "btnShape": "",
@@ -687,6 +689,7 @@
   "enabled": true,
   "fontDisplay": "",
   "fontHeading": "",
+  "fontPlain": false,
   "fontBodyCustom": "",
   "fontDisplayCustom": "",
   "fontHeadingCustom": "",
