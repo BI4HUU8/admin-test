@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js" data-page="shop"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тестовий магазин — Приклад магазину одягу: усі дані вигадані.</title>
+<meta name="description" content="Приклад магазину одягу: усі дані вигадані.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<script>try{var t=localStorage.getItem("site-theme");if(t==="light"||t==="dark")document.documentElement.classList.add(t)}catch(e){}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://bi4huu8.github.io/admin-test/mahazyn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Тестовий магазин">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Тестовий магазин">
+<meta property="og:description" content="Приклад магазину одягу: усі дані вигадані.">
+<meta property="og:url" content="https://bi4huu8.github.io/admin-test/mahazyn/">
+<meta property="og:image" content="https://bi4huu8.github.io/admin-test/mahazyn/media/test-banner-1.webp">
+<meta property="og:image:alt" content="Тестове фото для головної">
+<meta property="og:updated_time" content="2026-12-20T09:00:00.000Z">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1067">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Тестовий магазин">
+<meta name="twitter:description" content="Приклад магазину одягу: усі дані вигадані.">
+<meta name="twitter:image" content="https://bi4huu8.github.io/admin-test/mahazyn/media/test-banner-1.webp">
+<meta name="twitter:image:alt" content="Тестове фото для головної">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://bi4huu8.github.io/admin-test/mahazyn/#organization","name":"Тестовий магазин","url":"https://bi4huu8.github.io/admin-test/mahazyn/","description":"Приклад магазину одягу: усі дані вигадані.","telephone":"+380000000000","email":"test@example.com","address":{"@type":"PostalAddress","streetAddress":"вул. Тестова, 1","addressLocality":"Тестове місто","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}]},{"@type":"WebSite","@id":"https://bi4huu8.github.io/admin-test/mahazyn/#website","url":"https://bi4huu8.github.io/admin-test/mahazyn/","name":"Тестовий магазин","description":"Приклад магазину одягу: усі дані вигадані.","inLanguage":"uk","publisher":{"@id":"https://bi4huu8.github.io/admin-test/mahazyn/#organization"}},{"@type":"WebPage","@id":"https://bi4huu8.github.io/admin-test/mahazyn/#webpage","url":"https://bi4huu8.github.io/admin-test/mahazyn/","name":"Тестовий магазин","description":"Приклад магазину одягу: усі дані вигадані.","inLanguage":"uk","isPartOf":{"@id":"https://bi4huu8.github.io/admin-test/mahazyn/#website"},"about":{"@id":"https://bi4huu8.github.io/admin-test/mahazyn/#organization"},"datePublished":"2026-12-01T09:00:00.000Z","dateModified":"2026-12-20T09:00:00.000Z"},{"@type":"FAQPage","@id":"https://bi4huu8.github.io/admin-test/mahazyn/#faq","mainEntity":[{"@type":"Question","name":"Це справжній магазин?","acceptedAnswer":{"@type":"Answer","text":"Ні. Це версія лише для ознайомлення, купити тут нічого не можна."}},{"@type":"Question","name":"Чи дійде замовлення?","acceptedAnswer":{"@type":"Answer","text":"Ні. Кошик працює, щоб показати весь шлях покупця, але нікуди нічого не надсилає."}}]}]}</script>
+<style>
+@layer images, reset, base, legacy, lib, blocks, chrome;
+@layer reset {
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+}
+@layer base {
+:root { color-scheme: light dark; --color-bg: light-dark(#fff, #0c0b0a); --color-surface: light-dark(#fff, #141312); --color-sunken: light-dark(#f7f6f4, #181715); --color-text: light-dark(#080706, #fff); --color-text-secondary: light-dark(#57534e, #b4afa8); --color-muted: light-dark(#78716c, #8f8982); --color-border: light-dark(#14131214, #ffffff14); --color-border-strong: light-dark(#14131229, #ffffff29); --color-brand: var(--color-text); --color-brand-strong: color-mix(in srgb, var(--color-brand) 84%, var(--color-bg)); --color-on-brand: light-dark(#fafaf9, #141312); --color-accent: light-dark(#d97706, #fbbf24); --color-success: #22c55e; --color-warning: #f59e0b; --color-danger: light-dark(#dc2626, #f87171); --color-night: light-dark(#141312, #1c1b19); --color-on-night: #fff; --color-on-night-muted: #f3f2efa3; --glass-bg: light-dark(#ffffffc7, #1c1b19bd); --chip-bg: light-dark(#fafaf9c7, #181715b8); --chip-text: light-dark(#080706, #fff); --glow-daylight: radial-gradient(60% 70% at 100% 0%, light-dark(#ffcd9680, #ffaa5a14), transparent 70%), radial-gradient(40% 50% at 0% 100%, light-dark(#ffffffb3, #ffffff05), transparent 70%); --glow-dusk: radial-gradient(55% 90% at 88% 0%, #ffa6573d, transparent 65%), radial-gradient(45% 70% at 0% 100%, #8ca0ff1a, transparent 70%); --font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --font-display: ui-serif, Georgia, Cambria, "Times New Roman", serif; --font-heading: var(--font-body); --font-weight-heading: 500; --font-weight-display: 400; --fs-2xs: 10.6px; --fs-xs: 11.9px; --fs-sm: 12.75px; --fs-base: 14.45px; --fs-md: 15.3px; --fs-lg: 16.15px; --font-size-display: clamp(43.2px, 6.72vw, 96px); --font-size-big: clamp(38.4px, 4.5vw, 64px); --font-size-h2: clamp(30.4px, 3.52vw, 48px); --font-size-quote: clamp(24px, 2.88vw, 38.4px); --font-size-base: 1.0625rem; --font-size-xl: 1.25rem; --font-size-2xl: 1.5rem; --font-size-3xl: 2rem; --font-size-5xl: 3.5rem; --leading-tight: .95; --leading-snug: 1.04; --leading-normal: 1.6; --tracking-tight: -.03em; --tracking-snug: -.02em; --gutter: 24px; --wide-width: 1200px; --sheet-inset: clamp(8px, 1vw, 16px); --sheet-max: 1680px; --section-space: clamp(56px, 6vw, 88px); --gap: 16px; --pad: clamp(22px, 2.4vw, 30px); --radius: 12px; --radius-lg: 18px; --radius-xl: 22px; --radius-media: 28px; --radius-sheet: clamp(20px, 2.2vw, 32px); --radius-full: 9999px; --ease-out: cubic-bezier(.2, 0, 0, 1); --transition-fast: .15s var(--ease-out); --transition-base: .2s var(--ease-out); --shadow-sm: 0 1px 2px light-dark(#1413120d, #0000004d); --shadow-card: 0 0 0 1px var(--color-border), 0 1px 2px light-dark(#1413120a, #0000004d), 0 10px 28px -12px light-dark(#1413121f, #00000080); --shadow-card-hover: 0 0 0 1px var(--color-border-strong), 0 2px 4px light-dark(#1413120d, #0000004d), 0 18px 40px -14px light-dark(#14131233, #0009); --shadow-glass: inset 0 0 0 1px light-dark(#ffffffb3, #ffffff14), 0 0 0 1px var(--color-border), 0 12px 32px -12px light-dark(#1413122e, #0009); }
+@media (max-width: 640px) {
+:root { --radius-media: 22px; }
+}
+:root.light { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+}
+@layer base {
+html { font-size: 87.5%; scroll-behavior: smooth; background-color: var(--color-bg); }
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+*, ::before, ::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+body { display: flex; flex-direction: column; min-height: 100vh; font-family: var(--font-body); font-size: var(--font-size-base); font-feature-settings: "cv11", "ss01"; line-height: var(--leading-normal); color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+main { flex: 1; }
+main:focus { outline: none; }
+main, section[id] { scroll-margin-top: 88px; }
+body a { text-decoration: none !important; }
+a { color: currentColor; text-decoration: none; }
+p a:not([class]), li a:not([class]) { color: var(--color-brand); }
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: var(--font-weight-heading); letter-spacing: -.01em; text-wrap: balance; line-height: 1.3; }
+h1 { font-size: var(--font-size-5xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h1 { text-align: center; margin-inline: auto; }
+h2 { text-align: center; }
+}
+@layer lib {
+.page-blocks { display: flex; flex-direction: column; }
+}
+@layer lib {
+.wrap { width: min(100% - var(--gutter) * 2, var(--wide-width)); margin-inline: auto; }
+}
+@layer lib {
+.sec { padding-block: calc(var(--section-space) / 2); }
+.sec.tight { padding-block: calc(var(--section-space) / 4); }
+}
+@layer lib {
+.panel { isolation: isolate; position: relative; overflow: hidden; width: min(100% - var(--sheet-inset) * 2, var(--sheet-max)); margin-inline: auto; border-radius: var(--radius-sheet); }
+.panel.sec { padding-block: 0; margin-block: calc(var(--section-space) / 2); }
+.panel-body { padding-block: var(--section-space); }
+}
+@layer lib {
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--gap-y, var(--gap)) var(--gap); list-style: none; }
+.grid--auto { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 280px)), 1fr)); }
+.grid--tiles { --gap: 20px; --gap-y: 32px; --min: 230px; --cols-sm: 2; }
+@media (max-width: 960px) {
+.grid:not(.grid--auto) { grid-template-columns: repeat(var(--cols-md, 2), minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+.grid:not(.grid--auto) { grid-template-columns: repeat(var(--cols-sm, 1), minmax(0, 1fr)); }
+}
+}
+@layer lib {
+.split { display: grid; grid-template-columns: var(--split, minmax(0, 1fr) minmax(0, 1fr)); align-items: var(--align, center); gap: var(--split-gap, clamp(32px, 6vw, 96px)); }
+.split--aside { --split: minmax(0, 5fr) minmax(0, 7fr); --align: start; }
+@media (max-width: 960px) {
+.split { grid-template-columns: minmax(0, 1fr); }
+}
+}
+@layer lib {
+.sticky { position: sticky; inset-block-start: 104px; }
+@media (max-width: 960px) {
+.sticky { position: static; }
+}
+}
+@layer lib {
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--row-gap, 12px); }
+.row--between { justify-content: space-between; }
+}
+@layer lib {
+.col { display: flex; flex-direction: column; }
+.col--between { justify-content: space-between; }
+}
+@layer lib {
+.stack { display: grid; gap: 12px; }
+.stack > .btn { justify-self: start; }
+}
+@layer lib {
+.display, .heading { font-family: var(--font-display); font-weight: var(--font-weight-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-snug); text-wrap: balance; overflow-wrap: break-word; }
+.heading { font-size: var(--font-size-h2); }
+.d1 { font-size: var(--font-size-display); }
+}
+@layer lib {
+.eyebrow { display: inline-block; font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 500; line-height: 1.4; letter-spacing: normal; color: var(--color-text-secondary); }
+.eyebrow--center { display: block; margin-bottom: 24px; text-align: center; }
+}
+@layer lib {
+.lead { max-width: 50ch; font-size: var(--fs-lg); line-height: 1.55; color: var(--color-text-secondary); text-wrap: pretty; }
+}
+@layer lib {
+.body { font-size: var(--fs-base); line-height: 1.6; color: var(--color-text-secondary); text-wrap: pretty; }
+}
+@layer lib {
+.title { font-size: var(--fs-md); font-weight: 500; line-height: 1.35; }
+}
+@layer lib {
+.text { font-size: var(--fs-sm); line-height: 1.55; color: var(--color-text-secondary); text-wrap: pretty; }
+}
+@layer lib {
+.meta { font-size: var(--fs-xs); line-height: 1.4; color: var(--color-muted); }
+}
+@layer lib {
+.strong { font-weight: 600; }
+}
+@layer lib {
+.visually-hidden { clip-path: inset(50%); white-space: nowrap; width: 1px; height: 1px; position: absolute; overflow: hidden; }
+}
+@layer lib {
+.head { max-width: 780px; margin-inline: auto; margin-bottom: clamp(28px, 4vw, 48px); text-align: center; }
+.head .lead { margin-inline: auto; }
+}
+@layer lib {
+.eyebrow + .heading { margin-top: 16px; }
+.eyebrow + .title { margin-top: 10px; }
+:is(.heading, .display) + :is(.lead, .body) { margin-top: 20px; }
+:is(.dot, .num, .media) + :is(.title, .stack) { margin-top: 20px; }
+.title + :is(.text, .meta), .meta + .text { margin-top: 8px; }
+.price + .text { margin-top: 16px; }
+.body + .body { margin-top: 12px; }
+:is(.body, .text, .lead) + :is(.checks, .link, .btn, .row):not(.foot) { margin-top: 28px; }
+}
+@layer lib {
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; padding: 14px 26px; border: 0; border-radius: var(--radius-full); background: var(--color-brand); color: var(--color-on-brand); font-family: inherit; font-size: var(--fs-sm); font-weight: 500; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; opacity: .8; transition: background-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast), scale var(--transition-fast); }
+.btn:hover { background: var(--color-brand-strong); opacity: 1; }
+.btn:active { scale: .96; }
+.btn--soft { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-card); }
+.btn--soft:hover { background: var(--color-surface); box-shadow: var(--shadow-card-hover); }
+.btn--sm { min-height: 40px; padding-inline: 16px; font-size: var(--fs-xs); }
+.btn--lg { min-height: 50px; padding-inline: 24px; }
+}
+@layer lib {
+.arrow { flex: none; transition: translate var(--transition-base); }
+:is(.btn, .link) .arrow { font-size: var(--fs-sm); }
+:is(.btn, .link):hover .arrow { translate: 2px; }
+:dir(rtl) .arrow { scale: -1 1; }
+:dir(rtl) :is(.btn, .link):hover .arrow { translate: -2px; }
+}
+@layer lib {
+.pill .arrow { color: var(--color-muted); }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; padding: 4px 12px; border-radius: var(--radius-full); background: var(--color-sunken); color: var(--color-text); font-size: var(--fs-xs); font-weight: 500; line-height: 1.35; white-space: nowrap; }
+.pill--raised { min-height: 34px; gap: 10px; padding-inline: 14px; background: var(--color-surface); color: var(--color-text-secondary); box-shadow: var(--shadow-card); transition: box-shadow var(--transition-fast); }
+a.pill--raised:hover { box-shadow: var(--shadow-card-hover); }
+}
+@layer lib {
+.card { background: var(--color-surface); color: var(--color-text); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); transition: box-shadow var(--transition-base), translate var(--transition-base); }
+}
+@layer lib {
+.pad { padding: var(--pad); }
+}
+@layer lib {
+.media { display: block; position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-media); background: var(--color-sunken); }
+.media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px light-dark(oklch(0% 0 0 / .1), oklch(100% 0 0 / .1)); }
+.media img, .media-img { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; }
+.media-img { display: block; }
+.media iframe { display: block; width: 100%; height: 100%; border: 0; }
+.ratio-4x3 { aspect-ratio: 4 / 3; }
+.ratio-4x5 { aspect-ratio: 4 / 5; }
+.ratio-21x9 { aspect-ratio: 21 / 9; }
+.zoom img { transition: scale var(--transition-base); }
+.zoom:hover img, .tile:hover .zoom img { scale: 1.03; }
+.tile { display: block; }
+}
+@layer lib {
+.dot { --size: 32px; display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; background: var(--color-sunken); color: var(--color-text); font-size: 13.6px; }
+.dot--lg { --size: 44px; font-size: 17.85px; }
+.avatar { font-size: calc(var(--size) * .27); font-weight: 500; letter-spacing: .02em; color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-border); }
+}
+@layer lib {
+.item { display: flex; align-items: flex-start; gap: 14px; }
+}
+@layer lib {
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: var(--fs-base); }
+}
+@layer lib {
+.byline { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; text-align: start; font-size: var(--fs-sm); font-weight: 500; }
+.byline .meta { display: block; font-weight: 400; }
+}
+@layer lib {
+.acc { display: grid; gap: 10px; }
+.acc details { border-radius: var(--radius-lg); }
+.acc details[open] { box-shadow: var(--shadow-card-hover); }
+.acc summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 18px 18px 24px; border-radius: inherit; font-size: var(--fs-base); font-weight: 500; list-style: none; cursor: pointer; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc-icon { color: var(--color-text-secondary); font-size: var(--fs-sm); }
+.acc details[open] .acc-icon { rotate: 45deg; }
+@media (prefers-reduced-motion: no-preference) {
+.acc-icon { transition: rotate .22s var(--ease-out); }
+}
+.acc-a { max-width: 62ch; padding: 0 24px 24px; }
+.acc-a p + p { margin-block-start: 12px; }
+}
+@layer lib {
+@media (prefers-reduced-motion: no-preference) {
+.rise { animation: rise-in .9s var(--ease-out) both; animation-delay: calc(var(--rise-index, 0) * 90ms); }
+}
+@media (prefers-reduced-motion: no-preference) {
+@supports (animation-timeline: view()) {
+.settle img { animation: linear both media-settle view(); animation-range: entry cover 45%; }
+}
+}
+@keyframes rise-in { 0% { opacity: 0; filter: blur(6px); translate: 0 14px; } }
+@keyframes media-settle { 0% { scale: 1.12; } to { scale: 1; } }
+}
+@layer lib {
+.bg-dark { --color-text: var(--color-on-night); --color-text-secondary: var(--color-on-night-muted); --color-muted: var(--color-on-night-muted); --color-sunken: #ffffff1f; --color-border: #ffffff14; --color-border-strong: #ffffff29; --color-brand: var(--color-on-night); --color-on-brand: var(--color-night); --color-brand-strong: color-mix(in srgb, var(--color-on-night) 84%, var(--color-night)); background: var(--glow-dusk), var(--color-night); color: var(--color-on-night); }
+.bg-dark:not(.card) { box-shadow: inset 0 0 0 1px light-dark(transparent, var(--color-border)); }
+.bg-brand { background: var(--color-brand); color: var(--color-on-brand); }
+}
+@layer blocks {
+.banner { gap: 16px 32px; padding: 18px clamp(20px, 3vw, 32px); border-radius: var(--radius-xl); }
+.banner .title { max-width: 70ch; text-wrap: pretty; }
+}
+@layer blocks {
+.hero { padding-block-start: clamp(56px, 7vw, 104px); }
+.hero-title { --rise-index: 1; max-width: 16ch; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.pill + .hero-title { margin-top: 28px; }
+.hero-row .row { margin-top: 0; }
+.hero-row { --rise-index: 2; --split: minmax(0, 1fr) auto; --align: end; --split-gap: 32px; margin-top: 36px; }
+.hero-media { margin-top: clamp(48px, 5vw, 72px); border-radius: var(--radius-sheet); }
+@media (max-width: 960px) {
+.hero-media { aspect-ratio: 1; }
+}
+}
+@layer blocks {
+.quote { max-width: 960px; margin-inline: auto; text-align: center; }
+.quote-mark { display: block; height: .55em; font-size: clamp(70px, 8vw, 112px); line-height: 1; color: var(--color-accent); }
+.quote-text { font-size: var(--font-size-quote); line-height: 1.17; }
+.quote-text p + p, .quoted p + p { margin-block-start: .6em; }
+.quote + .grid { margin-top: clamp(56px, 7vw, 96px); }
+.quoted { font-size: var(--fs-base); line-height: 1.6; text-wrap: pretty; quotes: "“" "”"; }
+.quoted p:first-child::before { content: open-quote; }
+.quoted p:last-child::after { content: close-quote; }
+.card .byline { margin-top: 28px; }
+}
+@layer blocks {
+.cover { display: grid; align-items: center; }
+.cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0f0e0ddb, #0f0e0d99 40%, #0f0e0d14 80%); }
+.cover:dir(rtl)::before { background: linear-gradient(270deg, #0f0e0ddb, #0f0e0d99 40%, #0f0e0d14 80%); }
+.cover-bg { position: absolute; inset: 0; z-index: -2; }
+.cover-bg img { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; }
+.cover > .wrap { padding-block: 72px; }
+.cover > .wrap > * { max-width: 600px; }
+.cover .display { line-height: .98; }
+.cover .body { max-width: 42ch; color: #ffffffbd; }
+@media (max-width: 960px) {
+.cover::before, .cover:dir(rtl)::before { background: linear-gradient(#0f0e0d1a, #0f0e0d99 50%, #0f0e0de6); }
+}
+@media (max-width: 960px) {
+.cover > .wrap { padding-block: 40px; }
+}
+}
+@layer chrome {
+.skip-link { z-index: 100; border-radius: var(--radius-full); background: var(--color-brand); color: var(--color-on-brand); transition: translate var(--transition-fast); padding: 10px 18px; font-size: 11.9px; font-weight: 500; position: fixed; inset-block-start: 12px; inset-inline-start: 12px; translate: 0 calc(-100% - 24px); }
+.skip-link:focus { translate: 0; }
+}
+@layer chrome {
+.site-header { z-index: 50; padding-block-start: 12px; padding-inline: var(--sheet-inset); pointer-events: none; position: sticky; top: 0; }
+.nav { width: min(100%, var(--wide-width) + 40px); border-radius: var(--radius-full); background: var(--glass-bg); height: 60px; box-shadow: var(--shadow-glass); backdrop-filter: saturate(1.6)blur(18px); pointer-events: auto; align-items: center; gap: 36px; margin-inline: auto; padding-inline: 24px 10px; display: flex; position: relative; }
+.nav__logo { min-width: 0; font-family: var(--font-display); letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; font-size: 23.8px; line-height: 1.2; overflow: hidden; }
+.nav__links, .nav__panel { font-family: var(--font-nav,inherit); font-weight: var(--font-weight-nav,inherit); text-transform: var(--nav-text-transform,none); letter-spacing: var(--nav-letter-spacing,normal); }
+.nav__links { font-size: var(--font-size-nav,14.5px); color: var(--color-text-secondary); gap: 28px; display: flex; }
+.nav__links a { white-space: nowrap; transition: color var(--transition-fast); }
+.nav__links a:hover { color: var(--color-text); }
+.nav__actions { flex: none; align-items: center; gap: 6px; margin-inline-start: auto; display: flex; }
+.nav__cart { border-radius: var(--radius-full); white-space: nowrap; min-height: 40px; transition: background-color var(--transition-fast); align-items: center; gap: 6px; padding-inline: 10px; font-size: 11.9px; display: inline-flex; }
+.nav__cart:hover { background: var(--color-sunken); }
+.nav__cart-count { border-radius: var(--radius-full); background: var(--color-brand); min-width: 20px; height: 20px; color: var(--color-on-brand); place-items: center; padding-inline: 5px; font-size: 10.2px; font-weight: 600; line-height: 1; display: grid; }
+.nav__menu-btn { width: 40px; height: 40px; color: inherit; cursor: pointer; transition: background-color var(--transition-fast); background: 0 0; border: 0; border-radius: 50%; place-items: center; padding: 0; font-size: 17px; display: none; }
+.nav__menu-btn:hover, .nav__menu-btn[aria-expanded=true] { background: var(--color-sunken); }
+.nav__menu-btn[aria-expanded=true] .nav__menu-open, .nav__menu-btn[aria-expanded=false] .nav__menu-close { display: none; }
+.nav__panel { background: var(--color-surface); max-height: calc(100dvh - 96px); box-shadow: var(--shadow-glass); border-radius: 26px; padding: 8px; display: none; position: absolute; inset-block-start: calc(100% + 8px); inset-inline: 0; overflow-y: auto; }
+.nav__panel a { min-height: 48px; font-size: max(16px, var(--font-size-nav,16px)); transition: background-color var(--transition-fast); border-radius: 18px; align-items: center; padding-inline: 18px; display: flex; }
+.nav__panel a:hover { background: var(--color-sunken); }
+@media (width<=960px) {
+.nav { gap: 16px; padding-inline-start: 20px; }
+}
+@media (width<=960px) {
+.nav__links { display: none; }
+}
+@media (width<=960px) {
+.nav__menu-btn, .nav__panel:not([hidden]) { display: grid; }
+}
+}
+@layer chrome {
+.site-footer { padding-top: calc(var(--section-space) / 2); overflow: hidden; }
+.site-footer>.wrap:last-child { padding-bottom: 40px; }
+.footer__grid { grid-template-columns: minmax(0,1.5fr); grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: 48px; display: grid; }
+.footer__logo { font-family: var(--font-display); letter-spacing: -.01em; font-size: 23.8px; line-height: 1; display: inline-block; }
+.footer__tagline { max-width: 30ch; color: var(--color-muted); margin-top: 14px; font-size: 12.32px; }
+.footer__heading { letter-spacing: normal; text-align: start; color: var(--color-text); margin-bottom: 18px; font-size: 15.3px; font-weight: 600; line-height: 1.3; }
+.footer__links { gap: 10px; display: grid; }
+.footer__link { color: var(--color-text-secondary); overflow-wrap: anywhere; transition: color var(--transition-fast); font-size: 12.32px; }
+.footer__link:hover { color: var(--color-text); }
+.footer__legal { color: var(--color-muted); flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 72px; font-size: 11.47px; display: flex; }
+.footer__wordmark { font-family: var(--font-display); font-size: min(clamp(128px, 27vw, 440px), 250vw / var(--wordmark-length,6)); letter-spacing: -.045em; text-align: center; white-space: nowrap; color: #0000; background: linear-gradient(180deg, color-mix(in srgb, var(--color-text) 9%, transparent), color-mix(in srgb, var(--color-text) 2%, transparent) 75%); -webkit-user-select: none; user-select: none; pointer-events: none; -webkit-background-clip: text; background-clip: text; margin-top: 40px; margin-bottom: -.2em; line-height: .8; }
+@media (width<=960px) {
+.footer__grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-flow: row; gap: 40px 24px; }
+}
+@media (width<=960px) {
+.footer__brand { grid-column: 1/-1; }
+}
+@media (forced-colors:active) {
+.footer__wordmark { display: none; }
+}
+}
+@layer chrome {
+.theme-switcher { border-radius: var(--radius-full); background: var(--color-sunken); padding: 3px; display: inline-flex; }
+.theme-btn { border-radius: var(--radius-full); height: 28px; color: var(--color-text-secondary); cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast); background: 0 0; border: 0; padding-block: 0; padding-inline: 12px; font-family: inherit; font-size: 10.62px; }
+.theme-btn:hover { color: var(--color-text); }
+.theme-btn[aria-pressed=true] { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-card); }
+@media (forced-colors:active) {
+.theme-btn[aria-pressed=true] { outline: 1px solid canvastext; }
+}
+}
+@layer legacy {
+@layer images {
+:where([data-image]) { height: auto; }
+}
+@layer images {
+:where([data-image=full-width]) { width: 100%; }
+}
+@layer images {
+:where([data-image=constrained]) { max-width: 100%; }
+}
+@layer images {
+[data-image-fit=fill] { object-fit: fill; }
+}
+@layer images {
+[data-image-fit=contain] { object-fit: contain; }
+}
+@layer images {
+[data-image-fit=cover] { object-fit: cover; }
+}
+@layer images {
+[data-image-fit=scale-down] { object-fit: scale-down; }
+}
+@layer images {
+[data-image-pos=top] { object-position: top; }
+}
+@layer images {
+[data-image-pos=bottom] { object-position: bottom; }
+}
+@layer images {
+[data-image-pos=left] { object-position: left; }
+}
+@layer images {
+[data-image-pos=right] { object-position: right; }
+}
+@layer images {
+[data-image-pos=center] { object-position: center; }
+}
+@layer images {
+[data-image-pos=top-left] { object-position: top left; }
+}
+@layer images {
+[data-image-pos=top-right] { object-position: top right; }
+}
+@layer images {
+[data-image-pos=top-center] { object-position: top center; }
+}
+@layer images {
+[data-image-pos=bottom-left] { object-position: bottom left; }
+}
+@layer images {
+[data-image-pos=bottom-right] { object-position: bottom right; }
+}
+@layer images {
+[data-image-pos=bottom-center] { object-position: bottom center; }
+}
+@layer images {
+[data-image-pos=left-top] { object-position: left top; }
+}
+@layer images {
+[data-image-pos=left-bottom] { object-position: left bottom; }
+}
+@layer images {
+[data-image-pos=left-center] { object-position: left center; }
+}
+@layer images {
+[data-image-pos=right-top] { object-position: right top; }
+}
+@layer images {
+[data-image-pos=right-bottom] { object-position: right bottom; }
+}
+@layer images {
+[data-image-pos=right-center] { object-position: right center; }
+}
+@layer images {
+[data-image-pos=center-top] { object-position: center top; }
+}
+@layer images {
+[data-image-pos=center-bottom] { object-position: center bottom; }
+}
+@layer images {
+[data-image-pos=center-left] { object-position: center left; }
+}
+@layer images {
+[data-image-pos=center-right] { object-position: center right; }
+}
+}
+@layer legacy {
+.card__was { color: var(--color-muted); font-size: 11.9px; }
+}
+@layer chrome {
+.nav__cart svg, .nav__menu-btn svg { width: 20px; height: 20px; }
+.nav__cart-count[hidden] { display: none; }
+.nav__logo { display: flex; align-items: center; }
+.card__options { margin: 0; font-size: var(--fs-sm, 14px); color: var(--color-muted, inherit); }
+.footer__link { display: inline-flex; align-items: center; min-height: 28px; }
+.footer__links { row-gap: 2px; }
+@media (pointer: coarse) {
+.footer__link { min-height: 44px; }
+.footer__links { row-gap: 0; }
+.theme-btn { height: 40px; }
+}
+}
+:root {
+  --color-brand: light-dark(#4f46e5, #a5b4fc);
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const S = { $$: (s, r = document) => [...r.querySelectorAll(s)], root: document.documentElement };
+(function theme({ $$, root }) {
+const applyTheme = (t) => {
+root.classList.remove("light", "dark");
+if (t === "light" || t === "dark") root.classList.add(t);
+$$("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === (t || "system"))));
+};
+let saved = null;
+try { saved = localStorage.getItem("site-theme"); } catch (e) {}
+applyTheme(saved || "system");
+$$("[data-theme-set]").forEach((b) => b.addEventListener("click", () => {
+const t = b.dataset.themeSet;
+try { t === "system" ? localStorage.removeItem("site-theme") : localStorage.setItem("site-theme", t); } catch (e) {}
+applyTheme(t);
+}));
+})(S);
+(function menu() {
+const menuBtn = document.querySelector(".nav__menu-btn"), panel = document.getElementById("nav-panel");
+if (menuBtn && panel) {
+const set = (open) => { menuBtn.setAttribute("aria-expanded", String(open)); panel.hidden = !open; };
+menuBtn.addEventListener("click", () => set(menuBtn.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
+panel.addEventListener("click", (e) => e.target.closest("a") && set(false));
+}
+})(S);
+(function cartState(S) {
+const { $$ } = S;
+const SYM = { UAH: "₴", USD: "$", EUR: "€", PLN: "zł" };
+S.money = (minor, cur) => (SYM[cur] || cur + " ") + (minor / 100).toLocaleString("uk-UA", { maximumFractionDigits: 2 });
+S.max = 999; // стільки штук одного товару приймає сервер (MAX_QTY у crm-public)
+S.same = (a, b) => a.slug === b.slug && (a.variant || "") === (b.variant || ""); // різні розміри одного товару — різні рядки кошика
+S.load = () => { try { return JSON.parse(localStorage.getItem("site-cart") || "[]").filter((x) => x && x.slug && x.qty > 0); } catch (e) { return []; } };
+S.save = (c) => { try { localStorage.setItem("site-cart", JSON.stringify(c)); } catch (e) {} S.update(); };
+S.update = () => {
+const n = S.load().reduce((s, x) => s + x.qty, 0);
+$$("[data-cart-count]").forEach((el) => { el.textContent = n; el.hidden = !n; });
+S.render?.();
+};
+S.update();
+})(S);
+(function addToCart(S) {
+document.addEventListener("click", (e) => {
+const b = e.target.closest("[data-add-to-cart]");
+if (!b) return;
+const o = S.option ? S.option(b) : {};
+if (!o) return; // розмір ще не обрано
+const d = { ...b.dataset, ...o }, c = S.load();
+let it = c.find((x) => S.same(x, { slug: d.productSlug, variant: d.productVariant }));
+if (it) it.qty = Math.min(S.max, it.qty + 1);
+else {
+const card = b.closest("article");
+c.push(it = { slug: d.productSlug, id: d.productId, crmId: d.productCrmId || "", sku: d.productSku || "", title: d.productTitle, price: +d.productPriceMinor || 0, currency: d.productCurrency || "UAH", qty: 1, ...(d.productImage ? { img: new URL(d.productImage, location.href).href } : {}), url: card ? (card.querySelector("a[href]") || {}).href : location.href, ...(d.productVariant ? { variant: d.productVariant } : {}) });
+}
+it.big = "productBig" in d; // не вміщується в поштомат
+S.save(c);
+b.dataset.label = b.dataset.label || b.textContent;
+b.textContent = "✓ У кошику";
+clearTimeout(b._t);
+b._t = setTimeout(() => (b.textContent = b.dataset.label), 1600);
+});
+})(S);
+});
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="site-header "><nav class="nav" aria-label="Головне меню">
+<a class="nav__logo" href="./">Тестовий магазин</a>
+<div class="nav__links"><a href="./">Головна</a><a href="shop/">Каталог</a><a href="pro-nas/">Про нас</a><a href="contact/">Контакти</a></div>
+<div class="nav__actions"><a class="nav__cart" href="cart/" aria-label="Кошик"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 7H6"/></svg><span class="nav__cart-count" data-cart-count hidden>0</span></a><button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Меню"><span class="nav__menu-open"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="nav__menu-close"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button></div>
+<div class="nav__panel" id="nav-panel" hidden><a href="./">Головна</a><a href="shop/">Каталог</a><a href="pro-nas/">Про нас</a><a href="contact/">Контакти</a></div>
+</nav></header>
+<main id="main" class="page-blocks">
+<section class="wrap sec tight"><div class="banner row row--between bg-brand"><p class="title">Тестовий банер: тут може бути ваша акція.</p><a href="shop/" class="btn btn--sm">До каталогу<svg width="1em" height="1em" aria-hidden="true" class="arrow" data-icon="ph:arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"></path></svg></a></div></section>
+
+
+<section class="hero"><div class="wrap"><a href="#" class="pill pill--raised rise">Приклад головної сторінки<svg width="1em" height="1em" viewBox="0 0 256 256" aria-hidden="true" class="arrow" data-icon="ph:arrow-right"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"></path></svg></a><h1 class="display d1 hero-title rise">Тестовий магазин</h1><div class="split hero-row rise"><p class="lead">Усі товари, ціни й контакти тут вигадані. Так може виглядати ваш магазин.</p><div class="row"><a href="shop/" class="btn btn--lg">До каталогу<svg width="1em" height="1em" viewBox="0 0 256 256" aria-hidden="true" class="arrow" data-icon="ph:arrow-right"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"></path></svg></a><a href="contact/" class="btn btn--soft btn--lg">Контакти</a></div></div></div><figure class="panel media settle ratio-21x9 hero-media"><div class="media-img"><img src="media/test-banner-1.webp" alt="Тестове фото для головної" loading="eager" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1600" height="1067" srcset="media/test-banner-1-300.webp 300w, media/test-banner-1-800.webp 800w, media/test-banner-1.webp 1600w" sizes="auto, (max-width: 640px) 100vw, 50vw"></div></figure></section>
+
+
+<section class="sec"><div class="wrap"><header class="head"><h2 class="heading">Тестові категорії</h2></header><ul class="grid grid--tiles" role="list" style="--cols-md: 3"><li><a class="tile" href="shop/category/testovi-futbolky/"><div class="media zoom ratio-4x3"><img src="media/test-cat-1.webp" alt="Тестове фото категорії: Тестові футболки" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-cat-1-300.webp 240w, media/test-cat-1-800.webp 640w, media/test-cat-1.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></div><h3 class="title">Тестові футболки</h3></a></li><li><a class="tile" href="shop/category/testovi-khudi/"><div class="media zoom ratio-4x3"><img src="media/test-cat-2.webp" alt="Тестове фото категорії: Тестові худі" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-cat-2-300.webp 240w, media/test-cat-2-800.webp 640w, media/test-cat-2.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></div><h3 class="title">Тестові худі</h3></a></li><li><a class="tile" href="shop/category/testovi-shtany/"><div class="media zoom ratio-4x3"><img src="media/test-cat-3.webp" alt="Тестове фото категорії: Тестові штани" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-cat-3-300.webp 240w, media/test-cat-3-800.webp 640w, media/test-cat-3.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></div><h3 class="title">Тестові штани</h3></a></li><li><a class="tile" href="shop/category/testovi-aksesuary/"><div class="media zoom ratio-4x3"><img src="media/test-cat-4.webp" alt="Тестове фото категорії: Тестові аксесуари" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-cat-4-300.webp 240w, media/test-cat-4-800.webp 640w, media/test-cat-4.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></div><h3 class="title">Тестові аксесуари</h3></a></li></ul></div></section>
+
+
+<section class="sec"><div class="wrap"><header class="head"><h2 class="heading">Тестові товари</h2></header><ul class="grid grid--tiles" role="list" style="--cols: 4"><li><article><a class="media zoom ratio-4x5" href="shop/testova-futbolka-bila/" tabindex="-1" aria-hidden="true"><img src="media/test-1.webp" alt="Тестове фото: Тестова футболка, біла" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-1-300.webp 240w, media/test-1-800.webp 640w, media/test-1.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testova-futbolka-bila/">Тестова футболка, біла</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴450</span> <s class="card__was"><span class="visually-hidden">Стара ціна: </span>₴550</s></div><p class="card__options">S, M, XL</p><a class="btn btn--sm" href="shop/testova-futbolka-bila/" aria-label="Обрати розмір: Тестова футболка, біла">Обрати розмір</a></div></article></li><li><article><a class="media zoom ratio-4x5" href="shop/testova-futbolka-chorna/" tabindex="-1" aria-hidden="true"><img src="media/test-2.webp" alt="Тестове фото: Тестова футболка, чорна" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-2-300.webp 240w, media/test-2-800.webp 640w, media/test-2.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testova-futbolka-chorna/">Тестова футболка, чорна</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴450</span></div><p class="card__options">S, M, L, XL</p><a class="btn btn--sm" href="shop/testova-futbolka-chorna/" aria-label="Обрати розмір: Тестова футболка, чорна">Обрати розмір</a></div></article></li><li><article><a class="media zoom ratio-4x5" href="shop/testova-futbolka-synia/" tabindex="-1" aria-hidden="true"><img src="media/test-3.webp" alt="Тестове фото: Тестова футболка, синя" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-3-300.webp 240w, media/test-3-800.webp 640w, media/test-3.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testova-futbolka-synia/">Тестова футболка, синя</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴450</span></div><p class="card__options">S, M, L</p><a class="btn btn--sm" href="shop/testova-futbolka-synia/" aria-label="Обрати розмір: Тестова футболка, синя">Обрати розмір</a></div></article></li><li><article><a class="media zoom ratio-4x5" href="shop/testove-khudi-zelene/" tabindex="-1" aria-hidden="true"><img src="media/test-4.webp" alt="Тестове фото: Тестове худі, зелене" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-4-300.webp 240w, media/test-4-800.webp 640w, media/test-4.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testove-khudi-zelene/">Тестове худі, зелене</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴1&nbsp;290</span> <s class="card__was"><span class="visually-hidden">Стара ціна: </span>₴1&nbsp;590</s></div><p class="card__options">S, M, L</p><a class="btn btn--sm" href="shop/testove-khudi-zelene/" aria-label="Обрати розмір: Тестове худі, зелене">Обрати розмір</a></div></article></li><li><article><a class="media zoom ratio-4x5" href="shop/testove-khudi-sire/" tabindex="-1" aria-hidden="true"><img src="media/test-5.webp" alt="Тестове фото: Тестове худі, сіре" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-5-300.webp 240w, media/test-5-800.webp 640w, media/test-5.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testove-khudi-sire/">Тестове худі, сіре</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴1&nbsp;290</span></div><p class="card__options">M, L, XL</p><a class="btn btn--sm" href="shop/testove-khudi-sire/" aria-label="Обрати розмір: Тестове худі, сіре">Обрати розмір</a></div></article></li><li><article><a class="media zoom ratio-4x5" href="shop/testovi-shtany-chorni/" tabindex="-1" aria-hidden="true"><img src="media/test-6.webp" alt="Тестове фото: Тестові штани, чорні" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-6-300.webp 240w, media/test-6-800.webp 640w, media/test-6.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testovi-shtany-chorni/">Тестові штани, чорні</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴990</span></div><p class="card__options">S, M, L</p><a class="btn btn--sm" href="shop/testovi-shtany-chorni/" aria-label="Обрати розмір: Тестові штани, чорні">Обрати розмір</a></div></article></li><li><article><a class="media zoom ratio-4x5" href="shop/testovi-shtany-bezhevi/" tabindex="-1" aria-hidden="true"><img src="media/test-7.webp" alt="Тестове фото: Тестові штани, бежеві" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-7-300.webp 240w, media/test-7-800.webp 640w, media/test-7.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testovi-shtany-bezhevi/">Тестові штани, бежеві</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴990</span></div><p class="card__options">S, M, L</p><a class="btn btn--sm" href="shop/testovi-shtany-bezhevi/" aria-label="Обрати розмір: Тестові штани, бежеві">Обрати розмір</a></div></article></li><li><article><a class="media zoom ratio-4x5" href="shop/testova-sumka-chervona/" tabindex="-1" aria-hidden="true"><img src="media/test-8.webp" alt="Тестове фото: Тестова сумка, червона" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-8-300.webp 240w, media/test-8-800.webp 640w, media/test-8.webp 1200w" sizes="auto, (max-width: 640px) 100vw, 50vw"></a><div class="stack"><h3 class="title"><a href="shop/testova-sumka-chervona/">Тестова сумка, червона</a></h3><div class="price"><span class="strong"><span class="visually-hidden">Ціна: </span>₴690</span> <s class="card__was"><span class="visually-hidden">Стара ціна: </span>₴790</s></div><button class="btn btn--sm" type="button" data-add-to-cart="" data-product-slug="testova-sumka-chervona" data-product-id="TEST-P8" data-product-crm-id="TEST-008" data-product-currency="UAH" data-product-sku="TEST-008" data-product-title="Тестова сумка, червона" data-product-price-minor="69000" data-product-image="media/test-8-300.webp" aria-label="Додати в кошик: Тестова сумка, червона">Додати в кошик</button></div></article></li></ul></div></section>
+
+
+<section class="panel bg-dark sec cover"><div class="cover-bg"><img src="media/test-4.webp" alt="" loading="lazy" decoding="async" data-image="constrained" data-image-fit="cover" data-image-pos="center" width="1200" height="1500" srcset="media/test-4-300.webp 240w, media/test-4-800.webp 640w, media/test-4.webp 1200w" sizes="100vw"></div><div class="wrap panel-body"><div><p class="eyebrow">Тестова акція</p><h2 class="heading">Худі зі знижкою.</h2><p class="body">Приклад блока «Акція магазину». Текст, фото й кнопку можна змінити.</p><a class="btn" href="shop/category/testovi-khudi/">Дивитися</a></div></div></section>
+
+
+<section class="sec"><div class="wrap"><header class="head"><h2 class="heading">Приклад переваг</h2></header><ul class="grid" role="list" style="--cols-md: 3"><li class="item"><span class="dot" aria-hidden="true">✓</span><div><h3 class="title">Тестова перевага 1</h3><p class="text">Напишіть, чому варто купувати у вас.</p></div></li><li class="item"><span class="dot" aria-hidden="true">✓</span><div><h3 class="title">Тестова перевага 2</h3><p class="text">Наприклад, про доставку й оплату.</p></div></li><li class="item"><span class="dot" aria-hidden="true">✓</span><div><h3 class="title">Тестова перевага 3</h3><p class="text">Або про повернення товару.</p></div></li></ul></div></section>
+
+
+<section class="wrap sec"><h2 class="eyebrow eyebrow--center">Приклад відгуків</h2><figure class="quote"><span class="display quote-mark" aria-hidden="true">“</span><blockquote class="display quote-text"><p>Це не справжній відгук, а зразок тексту.</p></blockquote><figcaption class="byline"><span class="dot dot--lg avatar" aria-hidden="true">ТП</span><span>Тестовий покупець 1 <span class="meta">Приклад</span></span></figcaption></figure><div class="grid grid--auto"><figure class="card pad col col--between"><blockquote class="quoted"><p>Тут будуть слова ваших покупців.</p></blockquote><figcaption class="byline"><span class="dot dot--lg avatar" aria-hidden="true">ТП</span><span>Тестовий покупець 2 <span class="meta">Приклад</span></span></figcaption></figure></div></section>
+
+
+<section class="wrap sec split split--aside"><div class="sticky"><h2 class="heading">Приклад запитань.</h2></div><div class="acc"><details class="card" name="faq-faq"><summary><span>Це справжній магазин?</span><span class="dot acc-icon" aria-hidden="true"><svg width="1em" height="1em" data-icon="ph:plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"></path></svg></span></summary><div class="acc-a body"><p>Ні. Це версія лише для ознайомлення, купити тут нічого не можна.</p></div></details><details class="card" name="faq-faq"><summary><span>Чи дійде замовлення?</span><span class="dot acc-icon" aria-hidden="true"><svg width="1em" height="1em" data-icon="ph:plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8"></path></svg></span></summary><div class="acc-a body"><p>Ні. Кошик працює, щоб показати весь шлях покупця, але нікуди нічого не надсилає.</p></div></details></div></section>
+
+</main>
+<footer class="site-footer "><div class="wrap">
+<div class="footer__grid"><div class="footer__brand"><a class="footer__logo" href="./">Тестовий магазин</a><p class="footer__tagline">Приклад магазину одягу: усі дані вигадані.</p></div>
+<div><h2 class="footer__heading">Покупцям</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="dostavka-i-oplata/">Доставка і оплата</a></li><li><a class="footer__link" href="privacy/">Політика конфіденційності</a></li><li><a class="footer__link" href="cart/">Кошик</a></li></ul></div>
+<div><h2 class="footer__heading">Категорії</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="shop/category/testovi-futbolky/">Тестові футболки</a></li><li><a class="footer__link" href="shop/category/testovi-khudi/">Тестові худі</a></li><li><a class="footer__link" href="shop/category/testovi-shtany/">Тестові штани</a></li><li><a class="footer__link" href="shop/category/testovi-aksesuary/">Тестові аксесуари</a></li></ul></div>
+<div><h2 class="footer__heading">Контакти</h2><ul class="footer__links" role="list"><li><a class="footer__link" href="contact/">Контакти</a></li></ul></div></div>
+<div class="footer__legal"><p>© 2026 Тестовий магазин. Усі права захищено.</p><div class="theme-switcher" role="group" aria-label="Тема оформлення"><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Світла</button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Темна</button><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true">Авто</button></div></div>
+</div><div class="footer__wordmark" aria-hidden="true" style="--wordmark-length: 16">Тестовий магазин</div></footer>
+
+</body>
+</html>

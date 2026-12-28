@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<title>CRM · демо</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js" data-page="crm"></script>
+<style>
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #1d2327; background: #fafafa; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 28px 0 8px; } p { margin: 0; color: #50575e; }
+.box { overflow-x: auto; background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid #eee; } tr:last-child td { border-bottom: 0; }
+th { font-size: 13px; color: #646a70; font-weight: 600; } .n { text-align: right; white-space: nowrap; } .low { color: #b91c1c; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+	<h1>CRM</h1>
+	<p>Тут лише перегляд: які замовлення й залишки бачить адмінка. Оформіть тестове замовлення в <a href="../mahazyn/">магазині</a>, і воно зʼявиться в списку. Сама CRM у цю демо-версію не входить.</p>
+	<h2>Замовлення</h2>
+	<div class="box"><table><thead><tr><th>№</th><th>Товари</th><th>Статус</th><th>Коли</th><th class="n">Сума</th></tr></thead><tbody id="orders"></tbody></table></div>
+	<h2>Склад</h2>
+	<div class="box"><table><thead><tr><th>ID</th><th>Товар</th><th class="n">Ціна</th><th class="n">Залишок</th></tr></thead><tbody id="stock"></tbody></table></div>
+</main>
+<script type="module">
+await window.demoReady;
+const c = await window.demoCrm(), money = (n) => `${n.toLocaleString("uk-UA")} грн`;
+const STAGE = { new: "Новий", contacted: "В роботі", won: "Виконано", lost: "Скасовано" };
+const row = (...cells) => { const tr = document.createElement("tr"); for (const [text, cls = ""] of cells) { const td = document.createElement("td"); td.textContent = text; td.className = cls; tr.append(td); } return tr; };
+document.getElementById("orders").append(...[...c.orders].sort((a, b) => b.id - a.id).map((o) => row([o.id], [o.title], [STAGE[o.stage] || o.stage], [new Date(o.created_at).toLocaleString("uk-UA", { dateStyle: "short", timeStyle: "short" })], [money(o.amount), "n"])));
+document.getElementById("stock").append(...c.products.map((p) => row([p.slug], [p.name], [money(p.price_minor / 100), "n"], [p.track ? p.stock : "без обліку", p.track && p.stock <= p.min_stock ? "n low" : "n"])));
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.git-*/
+.claude/
+node_modules/
+.DS_Store
+.assetsignore
+wrangler.jsonc
+package.json
+redector.html
+free cloudeflare.md

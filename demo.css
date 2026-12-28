@@ -1,0 +1,16 @@
+/* Смуга демо-версії. В адмінці вона завжди зверху, тож екран і вікна нижчі на її висоту. */
+:root { --demo-h: 40px; }
+.demo-bar { box-sizing: border-box; height: var(--demo-h); display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; background: #facc15; color: #1c1917; font: 14px/1.2 system-ui, sans-serif; white-space: nowrap; overflow: hidden; }
+.demo-bar b { font-weight: 700; }
+.demo-bar span { overflow: hidden; text-overflow: ellipsis; }
+.demo-bar button, .demo-bar a { flex: none; font: inherit; font-size: 13px; color: inherit; background: transparent; border: 1px solid #1c1917; border-radius: 6px; padding: 4px 10px; cursor: pointer; text-decoration: none; }
+.demo-bar button:hover, .demo-bar a:hover { background: #1c1917; color: #fff; }
+.demo-admin .demo-bar { position: relative; z-index: 60; }
+.demo-admin .app { height: calc(100vh - var(--demo-h)); }
+.demo-admin .overlay { top: var(--demo-h); }
+.demo-admin .modal { max-height: calc(100vh - var(--demo-h) - 48px); }
+@media (max-width: 760px) {
+	.demo-bar span { display: none; }
+	.demo-bar { font-size: 13px; }
+	.demo-admin .app.nav-open .sidebar { top: calc(var(--header-h) + var(--demo-h)); }
+}

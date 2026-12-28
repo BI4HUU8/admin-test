@@ -1,0 +1,170 @@
+[
+ {
+  "at": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "slug": "testova-futbolka-bila",
+   "title": "Тестова футболка, біла",
+   "sku": "TEST-001",
+   "brand": "Тестовий бренд",
+   "model": "TEST-F1",
+   "color": "Білий",
+   "condition": "Нове",
+   "gender": "Унісекс",
+   "age": "Дорослі",
+   "season": "Усі сезони",
+   "material": "Тестова тканина 100%",
+   "care": "Тестова порада: прати при 30°",
+   "price": 450,
+   "compareAt": 550,
+   "currency": "UAH",
+   "description": "**Це тестовий товар.** Він показує, як виглядає картка в магазині.\n\n- Назву, ціну, опис і фото можна змінити\n- Розміри й залишки — теж\n\nСпробуйте: змініть ціну, натисніть «Зберегти», а потім «Опублікувати».",
+   "image": "media/test-1.webp",
+   "image_alt": "Тестове фото: Тестова футболка, біла",
+   "gallery": [],
+   "active": true,
+   "inStock": true,
+   "category": "TEST-C1",
+   "size_chart": "",
+   "crmId": "",
+   "variants": [
+    {
+     "id": "s1",
+     "name": "S",
+     "price": null,
+     "sku": "",
+     "inStock": true,
+     "crmId": "TEST-001-S",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір S",
+      "price_minor": 45000
+     }
+    },
+    {
+     "id": "s2",
+     "name": "M",
+     "price": null,
+     "sku": "",
+     "inStock": true,
+     "crmId": "TEST-001-M",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір M",
+      "price_minor": 45000
+     }
+    },
+    {
+     "id": "s3",
+     "name": "L",
+     "price": null,
+     "sku": "",
+     "inStock": false,
+     "crmId": "TEST-001-L",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір L",
+      "price_minor": 45000
+     }
+    },
+    {
+     "id": "s4",
+     "name": "XL",
+     "price": null,
+     "sku": "",
+     "inStock": true,
+     "crmId": "TEST-001-XL",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір XL",
+      "price_minor": 45000
+     }
+    }
+   ]
+  },
+  "note": "Тестова версія 2"
+ },
+ {
+  "at": "2026-12-10T09:00:00.000Z",
+  "data": {
+   "slug": "testova-futbolka-bila",
+   "title": "Тестова футболка",
+   "sku": "TEST-001",
+   "brand": "Тестовий бренд",
+   "model": "TEST-F1",
+   "color": "Білий",
+   "condition": "Нове",
+   "gender": "Унісекс",
+   "age": "Дорослі",
+   "season": "Усі сезони",
+   "material": "Тестова тканина 100%",
+   "care": "Тестова порада: прати при 30°",
+   "price": 500,
+   "compareAt": null,
+   "currency": "UAH",
+   "description": "**Це тестовий товар.** Він показує, як виглядає картка в магазині.\n\n- Назву, ціну, опис і фото можна змінити\n- Розміри й залишки — теж\n\nСпробуйте: змініть ціну, натисніть «Зберегти», а потім «Опублікувати».",
+   "image": "media/test-1.webp",
+   "image_alt": "Тестове фото: Тестова футболка, біла",
+   "gallery": [],
+   "active": true,
+   "inStock": true,
+   "category": "TEST-C1",
+   "size_chart": "",
+   "crmId": "",
+   "variants": [
+    {
+     "id": "s1",
+     "name": "S",
+     "price": null,
+     "sku": "",
+     "inStock": true,
+     "crmId": "TEST-001-S",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір S",
+      "price_minor": 45000
+     }
+    },
+    {
+     "id": "s2",
+     "name": "M",
+     "price": null,
+     "sku": "",
+     "inStock": true,
+     "crmId": "TEST-001-M",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір M",
+      "price_minor": 45000
+     }
+    },
+    {
+     "id": "s3",
+     "name": "L",
+     "price": null,
+     "sku": "",
+     "inStock": false,
+     "crmId": "TEST-001-L",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір L",
+      "price_minor": 45000
+     }
+    },
+    {
+     "id": "s4",
+     "name": "XL",
+     "price": null,
+     "sku": "",
+     "inStock": true,
+     "crmId": "TEST-001-XL",
+     "crmLinked": true,
+     "crmSeen": {
+      "name": "Тестова футболка, біла, розмір XL",
+      "price_minor": 45000
+     }
+    }
+   ]
+  },
+  "note": "Тестова версія 1"
+ }
+]

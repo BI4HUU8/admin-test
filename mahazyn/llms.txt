@@ -1,0 +1,38 @@
+# Тестовий магазин
+
+> Приклад магазину одягу: усі дані вигадані.
+
+## Контакти
+
+- Телефон: +380000000000
+- E-mail: test@example.com
+- Адреса: Тестове місто, вул. Тестова, 1
+- Години роботи: Пн-Пт 09:00-18:00
+
+## Сторінки
+
+- [Головна](https://bi4huu8.github.io/admin-test/mahazyn/): Приклад магазину одягу: усі дані вигадані.
+- [Про нас](https://bi4huu8.github.io/admin-test/mahazyn/pro-nas/): Тут ви розкажете, хто ви й що продаєте. Цей текст — зразок, його можна змінити в адмінці.
+- [Доставка і оплата](https://bi4huu8.github.io/admin-test/mahazyn/dostavka-i-oplata/): Це зразок сторінки. Доставка - Нова Пошта: відділення, поштомат, курʼєр - Самовивіз Оплата - При отриманні - Переказ на картку Повернення Опишіть тут свої…
+- [Контакти](https://bi4huu8.github.io/admin-test/mahazyn/contact/): Приклад магазину одягу: усі дані вигадані.
+- [Політика конфіденційності](https://bi4huu8.github.io/admin-test/mahazyn/privacy/): Це зразок сторінки, а не справжня політика. Тестовий магазин не отримує й не зберігає персональних даних: замовлення й повідомлення нікуди не надсилаються.
+
+## Категорії каталогу
+
+- [Тестові футболки](https://bi4huu8.github.io/admin-test/mahazyn/shop/category/testovi-futbolky/): Тестова категорія. Тут може бути опис розділу «Тестові футболки».
+- [Тестові худі](https://bi4huu8.github.io/admin-test/mahazyn/shop/category/testovi-khudi/): Тестова категорія. Тут може бути опис розділу «Тестові худі».
+- [Тестові штани](https://bi4huu8.github.io/admin-test/mahazyn/shop/category/testovi-shtany/): Тестова категорія. Тут може бути опис розділу «Тестові штани».
+- [Тестові аксесуари](https://bi4huu8.github.io/admin-test/mahazyn/shop/category/testovi-aksesuary/): Тестова категорія. Тут може бути опис розділу «Тестові аксесуари».
+
+## Товари
+
+- [Тестова футболка, біла](https://bi4huu8.github.io/admin-test/mahazyn/shop/testova-futbolka-bila/): ₴450, в наявності, Нове, Тестовий бренд
+- [Тестова футболка, чорна](https://bi4huu8.github.io/admin-test/mahazyn/shop/testova-futbolka-chorna/): ₴450, в наявності, Нове, Тестовий бренд
+- [Тестова футболка, синя](https://bi4huu8.github.io/admin-test/mahazyn/shop/testova-futbolka-synia/): ₴450, в наявності, Нове, Тестовий бренд
+- [Тестове худі, зелене](https://bi4huu8.github.io/admin-test/mahazyn/shop/testove-khudi-zelene/): ₴1 290, в наявності, Нове, Тестовий бренд
+- [Тестове худі, сіре](https://bi4huu8.github.io/admin-test/mahazyn/shop/testove-khudi-sire/): ₴1 290, в наявності, Нове, Тестовий бренд
+- [Тестові штани, чорні](https://bi4huu8.github.io/admin-test/mahazyn/shop/testovi-shtany-chorni/): ₴990, в наявності, Нове, Тестовий бренд
+- [Тестові штани, бежеві](https://bi4huu8.github.io/admin-test/mahazyn/shop/testovi-shtany-bezhevi/): ₴990, в наявності, Нове, Тестовий бренд
+- [Тестова сумка, червона](https://bi4huu8.github.io/admin-test/mahazyn/shop/testova-sumka-chervona/): ₴690, в наявності, Нове, Тестовий бренд
+- [Тестова кепка, синя](https://bi4huu8.github.io/admin-test/mahazyn/shop/testova-kepka-synia/): ₴320, в наявності, Нове, Тестовий бренд
+- [Тестова сумка, немає в наявності](https://bi4huu8.github.io/admin-test/mahazyn/shop/testova-sumka-nemaie/): ₴690, немає в наявності, Нове, Тестовий бренд
