@@ -6,3 +6,4 @@ https://bi4huu8.github.io/admin-test/ (репозиторій BI4HUU8/admin-test
 - `demo.js` підміняє `fetch` і `localStorage` до запуску адмінки. Нова адреса GitHub API чи CRM в адмінці — допиши відповідь туди.
 - Справжніх даних, телефонів, адрес і токенів тут бути не може: репозиторій публічний. Напис зверху — «Версія лише для ознайомлення.»
 - `.git-business_website-backup` не публікувати.
+- CRM тут — `../CRM-DEMO` (https://bi4huu8.github.io/CRM-DEMO/): `demo.js` бере звідти `engine.js`. Змінив товари в `tools/data.mjs` — після `build.mjs` збери й CRM-DEMO, інакше склад не збіжиться.

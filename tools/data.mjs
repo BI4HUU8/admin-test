@@ -93,7 +93,7 @@ export function make({ base, starter, clothes, texts, media }) {
 		version: 1,
 		site: {
 			title: "Тестовий магазин", tagline: "Приклад магазину одягу: усі дані вигадані.", url: "https://bi4huu8.github.io/admin-test/mahazyn", social: {}, seo: { titleSeparator: "—", manifest: false },
-			orderApiUrl: "https://bi4huu8.github.io/admin-test/api/public/order", crmUrl: "https://bi4huu8.github.io/admin-test/crm", reading: {},
+			orderApiUrl: "https://bi4huu8.github.io/admin-test/api/public/order", crmUrl: "https://bi4huu8.github.io/CRM-DEMO", reading: {},
 			business: { name: "Тестовий магазин", phone: "+380000000000", email: "test@example.com", street: "вул. Тестова, 1", city: "Тестове місто", country: "UA", hours: "Пн-Пт 09:00-18:00" },
 			checkout: structuredClone({ ...base.site.checkout, delivery: base.site.checkout.delivery.filter((d) => d.id !== "delivery").map((d) => (d.id === "pickup" ? { ...d, note: "Тестова адреса: вул. Тестова, 1" } : d)) }),
 			texts,
@@ -107,11 +107,7 @@ export function make({ base, starter, clothes, texts, media }) {
 		{ at: AT, data: now, note: "Тестова версія 2" },
 		{ at: "2026-12-10T09:00:00.000Z", data: { ...now, title: "Тестова футболка", price: 500, compareAt: null }, note: "Тестова версія 1" },
 	] };
-	const orders = [
-		{ id: 101, stage: "won", title: "Тестове худі, сіре, розмір M × 1", amount: 1290, ago: 5800 }, { id: 102, stage: "contacted", title: "Тестові штани, чорні, розмір L × 2", amount: 1980, ago: 2900 },
-		{ id: 103, stage: "new", title: "Тестова футболка, біла, розмір S × 2", amount: 900, ago: 1500 }, { id: 104, stage: "new", title: "Тестова кепка, синя × 1", amount: 320, ago: 190 }, { id: 105, stage: "new", title: "Тестова сумка, червона × 1", amount: 690, ago: 25 },
-	];
-	return { data, revisions, crm: { products: stock, orders } };
+	return { data, revisions, crm: { products: stock } };
 }
 
 /* ---------- фото: намальована річ і великий напис, що це тест ---------- */

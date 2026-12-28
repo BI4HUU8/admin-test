@@ -10,7 +10,7 @@
    "manifest": false
   },
   "orderApiUrl": "https://bi4huu8.github.io/admin-test/api/public/order",
-  "crmUrl": "https://bi4huu8.github.io/admin-test/crm",
+  "crmUrl": "https://bi4huu8.github.io/CRM-DEMO",
   "reading": {},
   "business": {
    "name": "Тестовий магазин",

@@ -2,7 +2,7 @@
  * Демо-версія: GitHub і CRM, яких немає. Адмінка (index.html) — та сама, що в робочому проєкті, і про демо не знає.
  * Цей файл стоїть перед її кодом і підміняє дві речі:
  *   localStorage — пише під ключами «demo:», тож інші сторінки цього домену не зачіпає; токен завжди вигаданий;
- *   fetch — запити до api.github.com, CRM і кошика отримують відповідь тут же, у мережу вони не йдуть.
+ *   fetch — запити до api.github.com отримують відповідь тут же, до CRM і кошика — від демо-CRM (../CRM-DEMO); у мережу вони не йдуть.
  * Збережене відвідувачем лежить у його браузері (IndexedDB «admin-demo»). Початкові дані — файли поруч, їх перелік — demo-files.json.
  */
 (() => {
@@ -183,63 +183,20 @@
 		return fail(400, `${NOTE}: ця дія тут не працює`);
 	}
 
-	/* ---------- CRM і кошик: склад і замовлення в localStorage ---------- */
-	async function crmState() {
-		const s = await seed();
-		try { const c = JSON.parse(api.getItem("crm")); if (c?.version === s.version) return c; } catch { /* зіпсоване — починаємо спочатку */ }
-		const c = { version: s.version, products: s.crm.products, orders: s.crm.orders.map(({ ago, ...o }) => ({ ...o, created_at: new Date(Date.now() - ago * 60000).toISOString() })) };
-		api.setItem("crm", JSON.stringify(c));
-		return c;
-	}
-	const crmSave = (c) => api.setItem("crm", JSON.stringify(c));
-	const NP = {
-		cities: ["Тестове місто", "Тестівка", "Зразкове", "Приклад-Подільський"],
-		warehouses: ["Відділення №1: вул. Тестова, 1", "Відділення №2: вул. Зразкова, 2", "Поштомат №1001: вул. Прикладна, 3"],
-		streets: ["вул. Тестова", "вул. Зразкова", "просп. Прикладний"],
+	/* ---------- CRM і кошик: демо-CRM (репозиторій CRM-DEMO) на цьому ж домені ----------
+	 * Її двигун (engine.js) — справжній код CRM із базою в браузері: склад і замовлення в адмінці, магазині та CRM спільні. */
+	const CRM_ROOT = new URL("../CRM-DEMO/", ROOT).href;
+	let crmLoad = null;
+	const crmDemo = () => (crmLoad ??= new Promise((ok, no) => {
+		const el = document.createElement("script");
+		el.src = CRM_ROOT + "engine.js";
+		el.onload = () => ok(window.CrmDemo);
+		el.onerror = () => { crmLoad = null; el.remove(); no(new Error("демо-CRM не завантажилась")); };
+		document.head.append(el);
+	}));
+	const crm = async (url, init) => {
+		try { return await (await crmDemo()).handle(url, init); } catch (e) { return reply(503, { error: e.message }); }
 	};
-	async function crm(method, url, body) {
-		const path = url.pathname.replace(/^.*?\/api\//, ""), c = await crmState(), uah = (n) => n / 100;
-		if (path === "shell") return reply(200, { stats: { new_deals: c.orders.filter((o) => o.stage === "new").length } });
-		if (path === "deals") {
-			const list = c.orders.filter((o) => !url.searchParams.get("stage") || o.stage === url.searchParams.get("stage")).sort((a, b) => b.id - a.id);
-			return reply(200, list.slice(0, +url.searchParams.get("limit") || 50).map((o) => ({ ...o, created_at: o.created_at.slice(0, 19).replace("T", " ") })));
-		}
-		if (path === "catalog" && method === "GET") {
-			const want = url.searchParams.get("slugs")?.split(",");
-			return reply(200, { products: want ? c.products.filter((p) => want.includes(p.slug)) : c.products, renamed: {} });
-		}
-		if (path === "catalog") {
-			const out = { added: [], updated: [], unchanged: [], conflicts: [], products: [], renamed: {} };
-			for (const p of body.products) {
-				const row = c.products.find((x) => x.slug === p.slug);
-				if (!row) {
-					const fresh = { slug: p.slug, name: p.name, price_minor: p.price_minor, stock: p.stock ?? 0, min_stock: p.min_stock ?? 0, track: p.stock != null ? p.track ?? 1 : 0 };
-					c.products.push(fresh);
-					out.added.push(p.slug);
-					out.products.push(fresh);
-					continue;
-				}
-				const was = JSON.stringify(row), bad = p.stock != null && p.expected_stock != null && row.stock !== p.expected_stock && row.stock !== p.stock;
-				Object.assign(row, { name: p.name, price_minor: p.price_minor, min_stock: p.min_stock ?? row.min_stock, track: p.track ?? row.track });
-				if (p.stock != null && p.expected_stock != null && !bad) row.stock = p.stock;
-				if (bad) out.conflicts.push({ slug: p.slug, expected: p.expected_stock, actual: row.stock });
-				if (was !== JSON.stringify(row)) out.updated.push(p.slug); else if (!bad) out.unchanged.push(p.slug);
-				out.products.push(row);
-			}
-			crmSave(c);
-			return reply(200, out);
-		}
-		if (path === "public/order") {
-			const id = Math.max(0, ...c.orders.map((o) => o.id)) + 1, items = body.items || [];
-			c.orders.push({ id, stage: "new", title: items.map((i) => `${i.title} × ${i.quantity}`).join(", ").slice(0, 200), amount: uah(items.reduce((n, i) => n + i.lineTotalMinor, 0)), created_at: new Date().toISOString() });
-			crmSave(c); // імені, телефону й адреси не зберігаємо навіть тут
-			return reply(200, { ok: true, reference: `ТЕСТ-${id}` });
-		}
-		if (path === "public/contact") return reply(200, { ok: true });
-		const np = /^public\/np\/(\w+)/.exec(path)?.[1];
-		if (NP[np]) return reply(200, { items: NP[np].map((n, i) => ({ name: n, label: n, ref: `demo-${np}-${i}`, cityRef: `demo-${i}` })) });
-		return reply(400, { error: path.startsWith("messengers/instagram") ? "у демо-версії Instagram не підключено. Спробуйте файл із товарами або готовий набір" : "у демо-версії назовні нічого не надсилається" });
-	}
 
 	/* ---------- fetch ---------- */
 	let queue = Promise.resolve(); // GitHub — по одному запиту: стан лежить одним записом
@@ -252,7 +209,7 @@
 			queue = turn.catch(() => {});
 			return turn;
 		}
-		if (url.origin === location.origin && (url.pathname.startsWith("/api/") || url.pathname.startsWith(HERE + "api/"))) return crm(method, url, body);
+		if (url.origin === location.origin && (url.pathname.startsWith("/api/") || url.pathname.startsWith(HERE + "api/"))) return crm(url, init);
 		return realFetch(input, init);
 	};
 	navigator.sendBeacon = () => false;
@@ -263,7 +220,7 @@
 		if (!api.getItem(TOKEN)) api.setItem(TOKEN, "demo");
 		let list = null;
 		try { list = JSON.parse(api.getItem(key))?.list; } catch { /* немає */ }
-		if (!list?.length) api.setItem(key, JSON.stringify({ last: DATA, list: [{ name: "Тестовий магазин", url: ROOT + "mahazyn", crm: ROOT + "crm", github: { repo: DATA, siteRepo: SITE, branch: "main", siteBranch: "main", dir: "", mirror: false } }] }));
+		if (!list?.length) api.setItem(key, JSON.stringify({ last: DATA, list: [{ name: "Тестовий магазин", url: ROOT + "mahazyn", crm: CRM_ROOT.replace(/\/$/, ""), github: { repo: DATA, siteRepo: SITE, branch: "main", siteBranch: "main", dir: "", mirror: false } }] }));
 	};
 	/** Демо оновили, а в браузері лежить стан від попереднього: з новими файлами він не збігається. */
 	window.demoReady = (async () => {
@@ -272,7 +229,6 @@
 		api.setItem("version", s.version);
 	})().catch((e) => console.warn("Демо: початкові дані не прочитано", e));
 	if (admin) seedKeys();
-	window.demoCrm = crmState;
 
 	/* ---------- Смуга зверху ---------- */
 	const page = document.currentScript.dataset.page || "shop";
@@ -283,7 +239,7 @@
 		el.className = "demo-bar";
 		el.setAttribute("role", "note");
 		el.innerHTML = `<b>Версія лише для ознайомлення.</b><span></span>`;
-		el.querySelector("span").textContent = page === "admin" ? "Дані тестові, зміни лишаються тільки у вашому браузері." : page === "crm" ? "Замовлення й склад вигадані." : "Товари вигадані, замовлення нікуди не надсилаються.";
+		el.querySelector("span").textContent = page === "admin" ? "Дані тестові, зміни лишаються тільки у вашому браузері." : "Товари вигадані, замовлення нікуди не надсилаються.";
 		if (page === "admin") {
 			const b = document.createElement("button");
 			b.type = "button";
@@ -292,6 +248,7 @@
 			b.onclick = async () => {
 				if (!confirm("Повернути початкові тестові дані? Усе, що ви тут змінили, зникне.")) return;
 				await wipe();
+				await crmDemo().then((c) => c.reset()).catch(() => {}); // склад має збігатися з початковими товарами
 				wiping = true; // адмінка, закриваючись, могла б дописати чернетку
 				location.replace(HERE);
 			};
